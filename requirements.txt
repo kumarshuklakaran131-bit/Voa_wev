@@ -1,0 +1,9 @@
+flask
+werkzeug
+psutil
+gunicorn
+requests
+python-dotenv
+pyTelegramBotAPI
+aiogram
+python-telegram-bot

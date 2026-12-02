@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: bps-host
+    runtime: python
+    plan: starter          # disk ke liye paid plan zaroori hai
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 8 --timeout 120 --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DATA_DIR
+        value: /var/data
+      - key: ACCESS_CODE
+        sync: false
+      - key: ADMIN_USER
+        sync: false
+      - key: ADMIN_PASS
+        sync: false
+    disk:
+      name: bps-data
+      mountPath: /var/data
+      sizeGB: 5
